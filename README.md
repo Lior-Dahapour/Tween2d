@@ -2,7 +2,11 @@
 
 2D skeletal animation for [Bevy](https://bevy.org), written in Rust.
 
-<!-- the video of the knight demo goes here -->
+
+
+https://github.com/user-attachments/assets/fee3ac97-fe25-4a77-b400-f53809ade8a5
+
+
 
 ## What it does
 
