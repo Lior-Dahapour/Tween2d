@@ -1,0 +1,27 @@
+[package]
+name = "tween2d_render"
+description = "Tween2d's shared rendering services: the image pool, the command queue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy_asset = { workspace = true }
+bevy_ecs = { workspace = true }
+bevy_extract = { workspace = true }
+bevy_image = { workspace = true }
+bevy_math = { workspace = true }
+bevy_platform = { workspace = true }
+bevy_render = { workspace = true }
+bytemuck = { workspace = true }
+etagere = { workspace = true }
+offset-allocator = { workspace = true }
+thiserror = { workspace = true }
+wgpu-types = { workspace = true }
+
+[dev-dependencies]
+tween2d_test_gpu = { workspace = true }
+
+[lints]
+workspace = true

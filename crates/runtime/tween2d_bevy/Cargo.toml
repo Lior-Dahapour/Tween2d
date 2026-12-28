@@ -1,0 +1,56 @@
+[package]
+name = "tween2d_bevy"
+description = "Tween2d's Bevy plugins, one per feature"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy_animation = { workspace = true }
+bevy_app = { workspace = true }
+bevy_asset = { workspace = true }
+bevy_camera = { workspace = true, optional = true }
+bevy_core_pipeline = { workspace = true, optional = true }
+bevy_ecs = { workspace = true }
+bevy_image = { workspace = true, optional = true }
+bevy_render = { workspace = true, optional = true }
+bevy_sprite_render = { workspace = true, optional = true }
+bevy_transform = { workspace = true, optional = true }
+tween2d_render = { workspace = true, optional = true }
+tween2d_skeleton = { workspace = true }
+tween2d_skeleton_asset = { workspace = true, optional = true }
+tween2d_skeleton_render = { workspace = true, optional = true }
+
+[features]
+default = ["assets", "render"]
+# loads .t2skel, .t2skin and .t2clip files
+assets = ["dep:tween2d_skeleton_asset"]
+render = ["dep:bevy_camera", "dep:bevy_core_pipeline", "dep:bevy_image", "dep:bevy_render", "dep:bevy_sprite_render", "dep:bevy_transform", "dep:tween2d_render", "dep:tween2d_skeleton_render"]
+
+[dev-dependencies]
+bevy = { workspace = true, features = ["std", "bevy_render", "bevy_scene", "bevy_sprite", "bevy_sprite_render", "bevy_text", "bevy_ui", "bevy_window", "multi_threaded"] }
+bevy_color = { workspace = true }
+bevy_curve = { workspace = true }
+bevy_image = { workspace = true }
+bevy_math = { workspace = true }
+bevy_shader = { workspace = true }
+criterion = { workspace = true }
+tween2d_core = { workspace = true }
+tween2d_render = { workspace = true }
+tween2d_skeleton_asset = { workspace = true }
+tween2d_skeleton_render = { workspace = true }
+tween2d_test_gpu = { workspace = true }
+uuid = { workspace = true }
+
+[[bench]]
+name = "clips"
+harness = false
+
+[[bench]]
+name = "show_hide"
+harness = false
+required-features = ["render"]
+
+[lints]
+workspace = true

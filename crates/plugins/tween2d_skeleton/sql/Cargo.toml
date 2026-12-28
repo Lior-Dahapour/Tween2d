@@ -1,0 +1,26 @@
+[package]
+name = "tween2d_skeleton_sql"
+description = "Tween2d's skeletons in the project file: their tables, for tools only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy_asset = { workspace = true }
+bevy_color = { workspace = true }
+bevy_image = { workspace = true }
+bevy_math = { workspace = true }
+rusqlite = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tween2d_core = { workspace = true }
+tween2d_skeleton = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+bevy_curve = { workspace = true }
+tween2d_sql = { workspace = true }
+
+[lints]
+workspace = true

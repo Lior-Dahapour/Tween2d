@@ -1,0 +1,21 @@
+[package]
+name = "tween2d_skeleton_cli"
+description = "What the `tween2d` command can do with skeletons"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy_asset = { workspace = true }
+bevy_image = { workspace = true }
+clap = { workspace = true }
+rusqlite = { workspace = true }
+thiserror = { workspace = true }
+tween2d_skeleton = { workspace = true }
+tween2d_skeleton_asset = { workspace = true }
+tween2d_skeleton_sql = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

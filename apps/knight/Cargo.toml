@@ -1,0 +1,18 @@
+[package]
+name = "knight"
+description = "Tween2d's demo: a knight walks, attacks and changes his color"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# its own workspace: its window features would otherwise reach the other crates' tests
+[workspace]
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["std", "bevy_animation", "bevy_render", "bevy_sprite", "bevy_sprite_render", "bevy_window", "bevy_winit", "multi_threaded", "png", "x11"] }
+tween2d_bevy = { path = "../../crates/runtime/tween2d_bevy" }
+
+# Bevy is slow unoptimized
+[profile.dev.package."*"]
+opt-level = 3

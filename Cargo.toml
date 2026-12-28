@@ -1,0 +1,103 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/plugins/tween2d_cli",
+    "crates/plugins/tween2d_render",
+    "crates/plugins/tween2d_skeleton",
+    "crates/plugins/tween2d_skeleton/asset",
+    "crates/plugins/tween2d_skeleton/cli",
+    "crates/plugins/tween2d_skeleton/render",
+    "crates/plugins/tween2d_skeleton/sql",
+    "crates/plugins/tween2d_sql",
+    "crates/runtime/tween2d_bevy",
+    "crates/tween2d_core",
+    "crates/tween2d_test_gpu",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+tween2d_core = { path = "crates/tween2d_core" }
+tween2d_render = { path = "crates/plugins/tween2d_render" }
+tween2d_skeleton = { path = "crates/plugins/tween2d_skeleton" }
+tween2d_skeleton_asset = { path = "crates/plugins/tween2d_skeleton/asset" }
+tween2d_skeleton_cli = { path = "crates/plugins/tween2d_skeleton/cli" }
+tween2d_skeleton_render = { path = "crates/plugins/tween2d_skeleton/render" }
+tween2d_skeleton_sql = { path = "crates/plugins/tween2d_skeleton/sql" }
+tween2d_sql = { path = "crates/plugins/tween2d_sql" }
+tween2d_test_gpu = { path = "crates/tween2d_test_gpu" }
+
+bevy = { version = "0.20.1", default-features = false }
+bevy_animation = { version = "0.20.1", default-features = false }
+bevy_app = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_asset = { version = "0.20.1", default-features = false }
+bevy_camera = { version = "0.20.1", default-features = false }
+bevy_core_pipeline = { version = "0.20.1", default-features = false }
+bevy_color = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect"] }
+bevy_curve = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_extract = { version = "0.20.1", default-features = false }
+bevy_image = { version = "0.20.1", default-features = false, features = ["bevy_reflect"] }
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std", "multi_threaded", "bevy_reflect"] }
+bevy_log = { version = "0.20.1", default-features = false }
+bevy_math = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect"] }
+bevy_platform = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_reflect = { version = "0.20.1", default-features = false, features = ["std", "glam", "smol_str"] }
+bevy_render = { version = "0.20.1", default-features = false }
+bevy_shader = { version = "0.20.1", default-features = false }
+bevy_sprite_render = { version = "0.20.1", default-features = false }
+bevy_transform = { version = "0.20.1", default-features = false }
+bytemuck = { version = "1.25", features = ["derive"] }
+clap = { version = "4.6", features = ["derive"] }
+etagere = "0.3.1"
+# the one inside bevy_ecs 0.20
+fixedbitset = "0.5"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+# the one inside bevy_render 0.20's SlabAllocator, for its size groups
+offset-allocator = "0.2.0"
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+# bundled: builds SQLite in, so nobody has to install it
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "uuid"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# 0.2, not 0.3: bevy_reflect 0.20 implements Reflect for smol_str 0.2's SmolStr
+smol_str = { version = "0.2", default-features = false, features = ["std"] }
+thiserror = "2.0"
+uuid = { version = "1.29", features = ["v4"] }
+# the same wgpu bevy_render 0.20 uses; only for tests, with its fake GPU
+wgpu = { version = "30", default-features = false, features = ["noop"] }
+# the same wgpu-types bevy_render 0.20 uses; for `Backend`, which bevy_render does not re-export
+wgpu-types = { version = "30", default-features = false }
+
+[workspace.lints.rust]
+# deny, not forbid, so a measured hot path can opt in with #[expect(unsafe_code, reason = "...")]
+unsafe_code = "deny"
+missing_docs = "warn"
+# M-PUBLIC-DEBUG
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# ECS queries and system parameters are long types by nature (Bevy allows this lint too)
+type_complexity = "allow"
+# CLAUDE.md's rules, checked by the compiler: #[expect] not #[allow], a SAFETY comment on
+# every unsafe block, no unwrap outside tests (clippy.toml allows it there)
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+
+# Bevy is slow unoptimized: optimize dependencies even in dev builds.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1
