@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_bevy"
-description = "Tween2d's Bevy plugins, one per feature"
+description = "2D skeletal animation for Bevy"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

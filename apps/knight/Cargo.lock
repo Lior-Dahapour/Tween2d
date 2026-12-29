@@ -3876,7 +3876,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_bevy"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_animation",
  "bevy_app",
@@ -3896,7 +3896,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_math",
  "bevy_reflect",
@@ -3904,7 +3904,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_asset",
  "bevy_ecs",
@@ -3922,7 +3922,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_skeleton"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_animation",
  "bevy_asset",
@@ -3944,7 +3944,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_skeleton_asset"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_animation",
  "bevy_asset",
@@ -3963,7 +3963,7 @@ dependencies = [
 
 [[package]]
 name = "tween2d_skeleton_render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bevy_asset",
  "bevy_camera",

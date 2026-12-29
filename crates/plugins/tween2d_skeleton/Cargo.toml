@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_skeleton"
-description = "Tween2d's skeletons: bones in flat arrays, on bevy_ecs"
+description = "Tween2d's skeleton library"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_skeleton_render"
-description = "Draws Tween2d's skeletons"
+description = "Tween2d's skeleton renderer"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_render"
-description = "Tween2d's shared rendering services: the image pool, the command queue"
+description = "Tween2d's rendering library"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

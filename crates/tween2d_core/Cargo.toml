@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_core"
-description = "Tween2d's core: the math every plugin shares"
+description = "Tween2d's math library"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

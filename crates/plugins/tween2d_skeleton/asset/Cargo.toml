@@ -1,6 +1,6 @@
 [package]
 name = "tween2d_skeleton_asset"
-description = "Tween2d's skeleton files: saved by the export, loaded by games"
+description = "Tween2d's skeleton file loader"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

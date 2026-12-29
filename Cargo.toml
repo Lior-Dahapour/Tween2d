@@ -15,19 +15,19 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Lior-Dahapour/Tween2d"
 readme = "README.md"
 
 [workspace.dependencies]
-tween2d_core = { path = "crates/tween2d_core", version = "0.1.0" }
-tween2d_render = { path = "crates/plugins/tween2d_render", version = "0.1.0" }
-tween2d_skeleton = { path = "crates/plugins/tween2d_skeleton", version = "0.1.0" }
-tween2d_skeleton_asset = { path = "crates/plugins/tween2d_skeleton/asset", version = "0.1.0" }
+tween2d_core = { path = "crates/tween2d_core", version = "0.1.1" }
+tween2d_render = { path = "crates/plugins/tween2d_render", version = "0.1.1" }
+tween2d_skeleton = { path = "crates/plugins/tween2d_skeleton", version = "0.1.1" }
+tween2d_skeleton_asset = { path = "crates/plugins/tween2d_skeleton/asset", version = "0.1.1" }
 tween2d_skeleton_cli = { path = "crates/plugins/tween2d_skeleton/cli" }
-tween2d_skeleton_render = { path = "crates/plugins/tween2d_skeleton/render", version = "0.1.0" }
+tween2d_skeleton_render = { path = "crates/plugins/tween2d_skeleton/render", version = "0.1.1" }
 tween2d_skeleton_sql = { path = "crates/plugins/tween2d_skeleton/sql" }
 tween2d_sql = { path = "crates/plugins/tween2d_sql" }
 tween2d_test_gpu = { path = "crates/tween2d_test_gpu" }
