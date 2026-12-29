@@ -4,7 +4,8 @@ description = "Draws Tween2d's skeletons"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+readme.workspace = true
 
 [dependencies]
 bevy_asset = { workspace = true }

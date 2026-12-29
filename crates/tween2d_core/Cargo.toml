@@ -4,7 +4,8 @@ description = "Tween2d's core: the math every plugin shares"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+readme.workspace = true
 
 [dependencies]
 bevy_math = { workspace = true }

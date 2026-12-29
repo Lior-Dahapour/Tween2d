@@ -4,7 +4,7 @@ description = "Tween2d's project file: an SQLite database, for tools only"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+publish = false
 
 [dependencies]
 rusqlite = { workspace = true }

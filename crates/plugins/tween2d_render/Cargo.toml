@@ -4,7 +4,8 @@ description = "Tween2d's shared rendering services: the image pool, the command 
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+readme.workspace = true
 
 [dependencies]
 bevy_asset = { workspace = true }
